@@ -1,54 +1,54 @@
-# AI Sports Biomechanics Coach 🏋️‍♂️🤖
+# Entrenador de Biomecánica Deportiva con IA 🏋️‍♂️🤖
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-blue?style=for-the-badge)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
 ![Pygame](https://img.shields.io/badge/Pygame-Multimedia-yellow?style=for-the-badge)
 
-An AI-powered real-time sports coach that uses computer vision to analyze human biomechanics and provide immediate form correction feedback.
+Un entrenador deportivo en tiempo real impulsado por IA que utiliza visión artificial para analizar la biomecánica humana y proporcionar retroalimentación inmediata para la corrección de la postura.
 
-## 🌟 Key Features
+## 🌟 Características Principales
 
-- **Real-time Pose Estimation**: Uses YOLOv8-Pose to track 17 human keypoints at high FPS.
-- **Biometric Math Engine**: Custom trigonometry module to calculate precise joint angles (e.g., knee flexion).
-- **Visual Feedback HUD**: Real-time overlay showing joint angles with color-coded safety indicators (Green = Safe, Red = Warning).
-- **Audio Correction**: Dynamic sound generation using `pygame` to alert the user when their form reaches a dangerous threshold.
-- **No External Assets Needed**: All alert sounds are synthesized in-memory using `numpy`, making the project fully portable.
+- **Estimación de Pose en Tiempo Real**: Utiliza YOLOv8-Pose para rastrear 17 puntos clave humanos con altos FPS.
+- **Motor Matemático Biométrico**: Módulo de trigonometría personalizado para calcular ángulos articulares precisos (ej. flexión de rodilla).
+- **HUD de Retroalimentación Visual**: Superposición en tiempo real que muestra los ángulos articulares con indicadores de seguridad por colores (Verde = Seguro, Rojo = Advertencia).
+- **Corrección por Audio**: Generación dinámica de sonido usando `pygame` para alertar al usuario cuando su postura alcanza un umbral peligroso.
+- **Sin Archivos Externos**: Todos los sonidos de alerta se sintetizan en memoria usando `numpy`, haciendo que el proyecto sea totalmente portátil.
 
-## 🚀 Quick Start
+## 🚀 Inicio Rápido
 
-### 1. Clone the repository
+### 1. Clonar el repositorio
 ```bash
 git clone https://github.com/arhimonde/odoo-ai_sports_coach.git
 cd odoo-ai_sports_coach
 ```
 
-### 2. Install dependencies
+### 2. Instalar dependencias
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the Coach
+### 3. Ejecutar el Entrenador
 ```bash
 python ai_coach.py
 ```
 
-## 📐 How it works
+## 📐 Cómo funciona
 
-The system monitors three specific keypoints on the right leg:
-1. **Right Hip** (Index 12)
-2. **Right Knee** (Index 14)
-3. **Right Ankle** (Index 16)
+El sistema monitorea tres puntos clave específicos en la pierna derecha:
+1. **Cadera Derecha** (Índice 12)
+2. **Rodilla Derecha** (Índice 14)
+3. **Tobillo Derecho** (Index 16)
 
-Using the `math_utils.py` module, it calculates the interior angle of the knee. If the angle drops below **70 degrees** (indicating a deep squat that might be unsafe for beginners), the system:
-- Changes the display text to **RED**.
-- Triggers a **BEEP** sound via the audio mixer.
+Usando el módulo `math_utils.py`, calcula el ángulo interior de la rodilla. Si el ángulo cae por debajo de los **70 grados** (indicando una sentadilla profunda que podría ser insegura para principiantes), el sistema:
+- Cambia el texto de la pantalla a **ROJO**.
+- Activa un sonido de **BEEP** a través del mezclador de audio.
 
-## 🛠️ Project Structure
+## 🛠️ Estructura del Proyecto
 
-- `ai_coach.py`: Main application loop and video processing.
-- `math_utils.py`: Geometric calculation functions.
-- `requirements.txt`: Python dependency list.
+- `ai_coach.py`: Bucle principal de la aplicación y procesamiento de video.
+- `math_utils.py`: Funciones de cálculo geométrico.
+- `requirements.txt`: Lista de dependencias de Python.
 
 ---
-Developed for real-time sports performance monitoring and injury prevention.
+Desarrollado para el monitoreo del rendimiento deportivo en tiempo real y la prevención de lesiones.
